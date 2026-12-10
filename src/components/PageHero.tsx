@@ -51,7 +51,7 @@ export default function PageHero({
               ))}
             </ol>
           </nav>
-          <p className="hero-in label mt-8 flex items-center gap-3" style={d(0.08)}>
+          <p className="hero-in label mt-8 flex items-center gap-3" style={d(0.08)} data-rail={label}>
             <span className="h-px w-8 bg-green" aria-hidden />
             {label}
           </p>
@@ -71,7 +71,7 @@ export default function PageHero({
         </div>
 
         {image && (
-          <div className="hero-mask relative aspect-[4/3] overflow-hidden rounded-2xl shadow-[0_30px_60px_-30px_rgba(11,21,51,.4)]">
+          <div className="hero-mask relative aspect-[4/3] overflow-hidden rounded-2xl media-frame">
             <Image src={image} alt={imageAlt} fill priority sizes="(min-width:1024px) 540px, 100vw" className="hero-zoom object-cover" />
           </div>
         )}

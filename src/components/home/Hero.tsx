@@ -82,7 +82,7 @@ export default function Hero() {
           </div>
 
           <div
-            className="hero-in absolute -bottom-6 left-4 right-4 flex items-center gap-4 rounded-xl border border-line bg-white p-5 shadow-[0_24px_48px_-20px_rgba(11,21,51,.35)] sm:left-auto sm:right-[-12px] sm:w-[330px]"
+            className="hero-in absolute -bottom-6 left-4 right-4 flex items-center gap-4 card-sm p-5 sm:left-auto sm:right-[-12px] sm:w-[330px]"
             style={d(0.95)}
           >
             <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-navy text-white">

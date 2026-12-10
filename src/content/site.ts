@@ -31,10 +31,29 @@ export const photos = {
   classroom: u("1709290749293-c6152a187b14"),
   fiber: u("1594915440248-1e419eba6611"),
   serverRack: u("1744868562210-fffb7fa882d9"),
-  fieldEngineer: u("1629836149344-3c51a772fe35"),
+  fieldEngineer: u("1785682117394-4c8d27afc12a"),
   ispTechnician: u("1785682117028-6fcf2c0b515b"),
   retail: u("1778792331936-4a408b81c8ef"),
   building: u("1623051786552-e46ef84e6c07"),
+  // Topic photos used behind cards (all free under the Unsplash License)
+  crmMeeting: u("1676277759633-e19dbcd979f8"),
+  kanbanBoard: u("1677506048377-1099738d294d"),
+  devices: u("1750744788280-aa47aba79a57"),
+  posTerminal: u("1647427017067-8f33ccbae493"),
+  coding: u("1753715613434-9c7cb58876b9"),
+  analytics: u("1686061593213-98dad7c599b9"),
+  dataCenter: u("1564457461758-8ff96e439e83"),
+  padlock: u("1774898989484-0b9becf69efb"),
+  googleSearch: u("1586125674857-4eb86880905d"),
+  phoneAnalytics: u("1746014601552-4ed3d01da7e8"),
+  networkSwitch: u("1680691257251-5fead813b73e"),
+  fiberGlow: u("1742774101928-f7e92a471c1b"),
+  routerSwitch: u("1691435828932-911a7801adfb"),
+  cityNight: u("1704223059229-79d62dd98b18"),
+  wifiAccess: u("1750711158632-5273ec9b9b86"),
+  telecomTower: u("1690267230323-89bd19287406"),
+  officeTower: u("1745015446589-7ee6f702d8c1"),
+  helpdesk: u("1714079761488-e0c9b9ac4138"),
 };
 
 export const stats = [
@@ -120,7 +139,7 @@ export const products: Product[] = [
     name: "MIRAI CRM",
     category: "CRM & Tasks",
     icon: "ListChecks",
-    image: photos.meeting,
+    image: photos.crmMeeting,
     summary: "Customers, leads, tasks and teams, all managed in one place.",
     description:
       "Assign work, track follow-ups and close deals faster across every branch.",
@@ -131,7 +150,7 @@ export const products: Product[] = [
     name: "Project Management System",
     category: "Enterprise",
     icon: "KanbanSquare",
-    image: photos.officeTeam,
+    image: photos.kanbanBoard,
     summary: "Plan, assign and track projects with live dashboards and reports.",
     description:
       "Centralised project tracking for enterprise teams, with clear task ownership, real-time progress and reports your leadership can act on.",
@@ -142,7 +161,7 @@ export const products: Product[] = [
     name: "AssetFlow",
     category: "Asset Leasing",
     icon: "Laptop",
-    image: photos.serverRack,
+    image: photos.devices,
     summary: "Track every leased laptop and device, its status and its renewals.",
     description:
       "Know who has each device, where it is, its rental status and when it is due for renewal or return.",
@@ -153,7 +172,7 @@ export const products: Product[] = [
     name: "Smart POS",
     category: "Retail & Hospitality",
     icon: "ShoppingCart",
-    image: photos.retail,
+    image: photos.posTerminal,
     summary: "Fast billing, stock and GST invoices for shops and restaurants.",
     description:
       "Simple, fast billing for shops, supermarkets, cafés and restaurants, with stock and daily sales reports built in.",
@@ -161,7 +180,7 @@ export const products: Product[] = [
   },
 ];
 
-export type Service = { id: string; name: string; short: string; icon: IconName; summary: string; points: string[] };
+export type Service = { id: string; name: string; short: string; icon: IconName; image: string; summary: string; points: string[] };
 
 export const services: Service[] = [
   {
@@ -169,6 +188,7 @@ export const services: Service[] = [
     short: "Custom Software",
     name: "Custom Software & Product Engineering",
     icon: "Code2",
+    image: photos.coding,
     summary: "Scalable, secure software built around the way your business works.",
     points: ["ERP / CRM & enterprise applications", "Web & mobile apps (Android / iOS)", "MVPs, prototypes & API integrations", "Legacy system modernisation"],
   },
@@ -177,6 +197,7 @@ export const services: Service[] = [
     short: "AI & Automation",
     name: "AI, Data Intelligence & Automation",
     icon: "BrainCircuit",
+    image: photos.analytics,
     summary: "Turn your data into decisions and automate repetitive work.",
     points: ["Real-time dashboards & BI reports", "Predictive analytics & machine learning", "AI chatbots & support agents", "Workflow & RPA automation"],
   },
@@ -185,6 +206,7 @@ export const services: Service[] = [
     short: "Cloud & Managed IT",
     name: "Cloud & Managed IT",
     icon: "Cloud",
+    image: photos.dataCenter,
     summary: "Reliable, scalable IT operations, supported end to end.",
     points: ["Private & hybrid cloud, backup, migration", "Server monitoring & management", "Endpoint & device lifecycle management", "Virtual desktops: AVD, Citrix, VMware"],
   },
@@ -193,6 +215,7 @@ export const services: Service[] = [
     short: "Cybersecurity",
     name: "Network & Cybersecurity",
     icon: "ShieldCheck",
+    image: photos.padlock,
     summary: "Protect your systems, with full visibility across your network.",
     points: ["Firewall, EDR & threat monitoring", "Vulnerability assessment & penetration testing", "24x7 NOC / SOC with SLA-based support", "Data protection & compliance controls"],
   },
@@ -201,6 +224,7 @@ export const services: Service[] = [
     short: "Websites & SEO",
     name: "Websites, SEO, GEO & AEO",
     icon: "Search",
+    image: photos.googleSearch,
     summary: "Get found on Google and recommended by AI assistants.",
     points: ["Fast, mobile-first business websites", "On-page SEO, schema & local SEO", "GEO: be recommended by ChatGPT & Gemini", "AEO: answer-first FAQ content"],
   },
@@ -209,27 +233,28 @@ export const services: Service[] = [
     short: "Digital Marketing",
     name: "Digital Marketing & Ads",
     icon: "Megaphone",
+    image: photos.phoneAnalytics,
     summary: "More enquiries, tracked and reported every month.",
     points: ["Google Ads & Meta (Facebook, Instagram) Ads", "Google Business Profile & reviews", "Social media, posters & reels", "Lead tracking & monthly reports"],
   },
 ];
 
-export const connectivity: { name: string; icon: IconName; summary: string }[] = [
-  { name: "Lease Line (ILL)", icon: "Activity", summary: "Dedicated, symmetric internet with SLA-backed uptime." },
-  { name: "Broadband & Fiber", icon: "Cable", summary: "High-speed fiber for offices, branches and campuses." },
-  { name: "SD-WAN", icon: "Network", summary: "Smart, secure links across all your branches." },
-  { name: "Multi-site Connectivity", icon: "Globe", summary: "One partner for hundreds of locations across India." },
-  { name: "PAN-India Field Engineers", icon: "Wrench", summary: "On-ground installation, maintenance and quick fixes." },
-  { name: "LAN / WAN & Wi-Fi", icon: "MonitorCog", summary: "Network design, deployment and managed services." },
+export const connectivity: { name: string; icon: IconName; summary: string; image: string }[] = [
+  { name: "Lease Line (ILL)", icon: "Activity", summary: "Dedicated, symmetric internet with SLA-backed uptime.", image: photos.networkSwitch },
+  { name: "Broadband & Fiber", icon: "Cable", summary: "High-speed fiber for offices, branches and campuses.", image: photos.fiberGlow },
+  { name: "SD-WAN", icon: "Network", summary: "Smart, secure links across all your branches.", image: photos.routerSwitch },
+  { name: "Multi-site Connectivity", icon: "Globe", summary: "One partner for hundreds of locations across India.", image: photos.cityNight },
+  { name: "PAN-India Field Engineers", icon: "Wrench", summary: "On-ground installation, maintenance and quick fixes.", image: photos.fieldEngineer },
+  { name: "LAN / WAN & Wi-Fi", icon: "MonitorCog", summary: "Network design, deployment and managed services.", image: photos.wifiAccess },
 ];
 
 export const industries: { name: string; icon: IconName; summary: string; solution: string; image?: string }[] = [
   { name: "Healthcare", icon: "HeartPulse", summary: "Hospitals, clinics, fertility and diagnostic centres.", solution: "MediSync AI", image: photos.doctor },
   { name: "Education", icon: "GraduationCap", summary: "Schools, colleges and universities.", solution: "EduSync AI", image: photos.classroom },
   { name: "Retail & Hospitality", icon: "Store", summary: "Supermarkets, restaurants, cafés and hotels.", solution: "Smart POS", image: photos.retail },
-  { name: "ISPs & Telecom", icon: "Wifi", summary: "Internet providers and network operators.", solution: "ISP Flow CRM" },
-  { name: "Multi-branch Enterprises", icon: "Building2", summary: "Companies running many sites and teams.", solution: "PMS · MIRAI CRM · SD-WAN" },
-  { name: "IT Operations", icon: "Headset", summary: "IT firms, helpdesks and managed services.", solution: "AssetFlow · Managed IT" },
+  { name: "ISPs & Telecom", icon: "Wifi", summary: "Internet providers and network operators.", solution: "ISP Flow CRM", image: photos.telecomTower },
+  { name: "Multi-branch Enterprises", icon: "Building2", summary: "Companies running many sites and teams.", solution: "PMS · MIRAI CRM · SD-WAN", image: photos.officeTower },
+  { name: "IT Operations", icon: "Headset", summary: "IT firms, helpdesks and managed services.", solution: "AssetFlow · Managed IT", image: photos.helpdesk },
 ];
 
 export const process = [

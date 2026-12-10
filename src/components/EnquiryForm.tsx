@@ -4,9 +4,13 @@ import { useState, useTransition } from "react";
 import { CircleCheck, Send } from "lucide-react";
 import { submitEnquiry } from "@/app/(site)/contact/actions";
 import { WhatsAppIcon } from "@/components/Icon";
+import { buttonBase, buttonStyles } from "@/components/ui";
+
+/** WhatsApp green with the same ink border and press shadow as the other buttons. */
+const waButton = `${buttonBase} border-ink bg-[#25D366] text-white shadow-hard-sm hover:shadow-hard`;
 
 const field =
-  "mt-2 block w-full rounded-lg border border-line bg-white px-4 py-3 text-[15px] text-ink shadow-sm outline-none transition-colors placeholder:text-muted/70 focus:border-navy focus:ring-2 focus:ring-navy/15";
+  "mt-2 block w-full rounded-lg border-2 border-line bg-white px-4 py-3 text-[15px] text-ink shadow-sm outline-none transition-colors placeholder:text-muted/70 focus:border-navy focus:ring-2 focus:ring-navy/15";
 
 /** Builds a WhatsApp link with the visitor's enquiry already written out. */
 function whatsappLink(data: FormData, whatsappNumber: string) {
@@ -49,13 +53,13 @@ export default function EnquiryForm({ whatsappNumber, enquiryTopics }: { whatsap
 
   if (state.status === "sent") {
     return (
-      <div className="flex min-h-[420px] flex-col items-center justify-center rounded-2xl border border-line bg-white p-10 text-center shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)]">
+      <div className="card flex min-h-[420px] flex-col items-center justify-center p-10 text-center">
         <span className="grid size-16 place-items-center rounded-full bg-green-50 text-green"><CircleCheck className="size-8" /></span>
         <h3 className="mt-6 text-[24px] font-bold">Thank you, we have your enquiry</h3>
         <p className="mt-3 max-w-sm text-[15.5px] leading-relaxed">
           Our team will call you back shortly. Want a faster reply? Send the same details on WhatsApp.
         </p>
-        <a href={state.wa} target="_blank" rel="noopener" className="mt-7 inline-flex h-12 items-center gap-2 rounded-lg bg-[#25D366] px-6 font-semibold text-white shadow-[0_8px_20px_-8px_rgba(37,211,102,.6)] transition-transform hover:scale-[1.02]">
+        <a href={state.wa} target="_blank" rel="noopener" className={`mt-7 ${waButton}`}>
           <WhatsAppIcon className="size-5" /> Continue on WhatsApp
         </a>
         <button type="button" onClick={() => setState({ status: "idle", wa: "" })} className="mt-6 text-[14.5px] font-semibold text-navy hover:underline">
@@ -66,7 +70,7 @@ export default function EnquiryForm({ whatsappNumber, enquiryTopics }: { whatsap
   }
 
   return (
-    <form onSubmit={onSubmit} className="relative rounded-2xl border border-line bg-white p-7 shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)] sm:p-10">
+    <form onSubmit={onSubmit} className="card relative p-7 sm:p-10">
       <h2 className="text-[26px] font-bold">Send us an enquiry</h2>
       <p className="mt-2 text-[15px]">We usually reply within a few hours on working days.</p>
 
@@ -74,14 +78,14 @@ export default function EnquiryForm({ whatsappNumber, enquiryTopics }: { whatsap
         <div role="alert" className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-[14.5px] text-amber-900">
           <p className="font-semibold">{state.error}</p>
           <p className="mt-1">Please send it on WhatsApp instead, so it reaches us right away.</p>
-          <a href={state.wa} target="_blank" rel="noopener" className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 font-semibold text-white">
+          <a href={state.wa} target="_blank" rel="noopener" className={`mt-3 ${waButton}`}>
             <WhatsAppIcon className="size-4" /> Send on WhatsApp
           </a>
         </div>
       )}
 
       {/* Honeypot for bots: hidden from people and screen readers */}
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+      <input type="text" name="sl_trap" tabIndex={-1} autoComplete="new-password" data-lpignore="true" data-1p-ignore="true" data-form-type="other" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         <label className="block text-[14px] font-semibold text-ink">
@@ -115,7 +119,7 @@ export default function EnquiryForm({ whatsappNumber, enquiryTopics }: { whatsap
         </label>
       </div>
 
-      <button type="submit" disabled={pending} className="group mt-8 disabled:cursor-wait disabled:opacity-70 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-navy px-6 text-[15px] font-semibold text-white shadow-[0_8px_20px_-8px_rgba(11,58,158,.55)] transition-colors hover:bg-navy-700 sm:w-auto">
+      <button type="submit" disabled={pending} className={`mt-8 w-full sm:w-auto ${buttonBase} ${buttonStyles.primary}`}>
         {pending ? "Sending…" : "Send enquiry"} <Send className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
       </button>
       <p className="mt-4 text-[13px] text-muted">We only use your details to reply to your enquiry. We never share them.</p>

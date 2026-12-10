@@ -7,7 +7,7 @@ import PageHero from "@/components/PageHero";
 import { CountUp } from "@/components/motion/CountUp";
 import { RevealController } from "@/components/motion/RevealController";
 import { reveal } from "@/components/motion/reveal";
-import { Button, SectionHeading } from "@/components/ui";
+import { Button, CardPhoto, PhotoBadge, SectionHeading } from "@/components/ui";
 import { connectivity, connectivityPoints, connectivitySteps, photos } from "@/content/site";
 import { getContent } from "@/lib/content";
 
@@ -55,10 +55,12 @@ export default async function ConnectivityPage() {
           <SectionHeading center label="Solutions" title="Every link your business needs" text="From a single office to hundreds of sites, we plan, install and support it all." />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {connectivity.map((c) => (
-              <div key={c.name} className="group rounded-2xl border border-line bg-white p-8 shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(11,21,51,.35)]" {...reveal("scale")}>
-                <span className="grid size-12 place-items-center rounded-lg bg-navy text-white"><Icon name={c.icon} className="size-6" /></span>
-                <h3 className="mt-6 text-[20px] font-bold">{c.name}</h3>
-                <p className="mt-2.5 text-[15px] leading-relaxed">{c.summary}</p>
+              <div key={c.name} className="card card-lift group flex flex-col overflow-hidden" {...reveal("scale")}>
+                <CardPhoto src={c.image}><PhotoBadge><Icon name={c.icon} className="size-[22px]" /></PhotoBadge></CardPhoto>
+                <div className="p-7">
+                  <h3 className="text-[20px] font-bold">{c.name}</h3>
+                  <p className="mt-2.5 text-[15px] leading-relaxed">{c.summary}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -69,10 +71,10 @@ export default async function ConnectivityPage() {
       <section className="bg-mist py-20 lg:py-28">
         <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <div className="relative">
-            <div className="relative aspect-[4/3.4] overflow-hidden rounded-2xl shadow-[0_30px_60px_-30px_rgba(11,21,51,.4)]" {...reveal("mask-up")}>
-              <Image src={photos.fieldEngineer} alt="SuperLink field engineer installing network cabling" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
+            <div className="relative aspect-[4/3.4] overflow-hidden rounded-2xl media-frame" {...reveal("mask-up")}>
+              <Image src={photos.fieldEngineer} alt="SuperLink field engineer testing network equipment on site" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
             </div>
-            <div {...reveal("up", 0.5)} className="absolute -bottom-6 -right-2 rounded-xl border border-line bg-white px-6 py-5 shadow-[0_24px_48px_-20px_rgba(11,21,51,.35)] sm:-right-6">
+            <div {...reveal("up", 0.5)} className="absolute -bottom-6 -right-2 card-sm px-6 py-5 sm:-right-6">
               <p className="font-heading text-[30px] font-extrabold leading-none text-navy">24x7</p>
               <p className="mt-1.5 text-[13.5px]">Monitoring & support</p>
             </div>
@@ -81,7 +83,7 @@ export default async function ConnectivityPage() {
             <SectionHeading label="Our field team" title="Installed and supported by our own engineers" text="No hand-offs between vendors. The same team that installs your links watches over them and fixes them fast." />
             <ul className="mt-9 space-y-4">
               {connectivityPoints.map((pt) => (
-                <li key={pt} className="flex gap-3 rounded-xl border border-line bg-white p-5 text-[15.5px] font-medium text-ink shadow-[0_10px_26px_-14px_rgba(11,21,51,.18)]" {...reveal("right")}>
+                <li key={pt} className="card-sm flex gap-3 p-5 text-[15.5px] font-medium text-ink" {...reveal("right")}>
                   <CircleCheck className="mt-0.5 size-5 shrink-0 text-green" aria-hidden />{pt}
                 </li>
               ))}

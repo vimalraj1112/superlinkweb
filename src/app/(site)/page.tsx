@@ -1,14 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CircleCheck, Quote } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CircleCheck, Quote } from "lucide-react";
+import BookingCalendar from "@/components/BookingCalendar";
+import CtaBand from "@/components/CtaBand";
 import Hero from "@/components/home/Hero";
+import { WhatsAppChat } from "@/components/home/WhatsAppChat";
 import { Icon } from "@/components/Icon";
 import { CountUp } from "@/components/motion/CountUp";
 import { RevealController } from "@/components/motion/RevealController";
 import { reveal } from "@/components/motion/reveal";
-import { Button, SectionHeading, TextLink } from "@/components/ui";
+import { Button, CardPhoto, PhotoBadge, SectionHeading, TextLink } from "@/components/ui";
 import { connectivity, industries, photos, process } from "@/content/site";
 import { getContent } from "@/lib/content";
+
+/** The first three steps after someone says hello. */
+const firstSteps = [
+  { number: "01", title: "Say hello", body: "Tell us about your business and what slows your team down today." },
+  { number: "02", title: "Free 30-minute audit", body: "We map your current workflow and show you what to automate first." },
+  { number: "03", title: "Live demo and plan", body: "See the software working on your own data, with a clear quote and timeline." },
+] as const;
 
 export default async function Home() {
   const { company, products, services, stats, testimonials } = await getContent();
@@ -59,7 +69,7 @@ export default async function Home() {
           </div>
 
           {/* featured */}
-          <Link href={`/products/${featured.slug}`} className="group mt-14 grid overflow-hidden rounded-2xl border border-line bg-white shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(11,21,51,.35)] lg:grid-cols-2" {...reveal("scale")}>
+          <Link href={`/products/${featured.slug}`} className="card card-lift group mt-14 grid overflow-hidden lg:grid-cols-2" {...reveal("scale")}>
             <div className="relative min-h-[280px] overflow-hidden" {...reveal("mask-left")}>
               <Image src={featured.image!} alt="Doctor using MediSync AI on a tablet" fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
             </div>
@@ -83,14 +93,16 @@ export default async function Home() {
 
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((p) => (
-              <Link key={p.slug} href={`/products/${p.slug}`} className="group flex flex-col rounded-2xl border border-line bg-white shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-navy/30 hover:shadow-[0_24px_48px_-28px_rgba(11,21,51,.35)]" {...reveal("up")}>
-                <span className="grid size-11 place-items-center rounded-lg bg-navy-50 text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-white"><Icon name={p.icon} className="size-[22px]" /></span>
-                <p className="mt-6 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-muted">{p.category}</p>
-                <h3 className="mt-1.5 text-[21px] font-bold">{p.name}</h3>
-                <p className="mt-2.5 flex-1 text-[15px] leading-relaxed">{p.summary}</p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-navy">
-                  Learn more <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-                </span>
+              <Link key={p.slug} href={`/products/${p.slug}`} className="card card-lift group flex flex-col overflow-hidden" {...reveal("up")}>
+                {p.image && <CardPhoto src={p.image}><PhotoBadge><Icon name={p.icon} className="size-[22px]" /></PhotoBadge></CardPhoto>}
+                <div className="flex flex-1 flex-col p-7">
+                  <p className="text-[12.5px] font-semibold uppercase tracking-[0.1em] text-muted">{p.category}</p>
+                  <h3 className="mt-1.5 text-[21px] font-bold">{p.name}</h3>
+                  <p className="mt-2.5 flex-1 text-[15px] leading-relaxed">{p.summary}</p>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-navy">
+                    Learn more <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                  </span>
+                </div>
               </Link>
             ))}
           </div>
@@ -103,16 +115,16 @@ export default async function Home() {
           <SectionHeading center label="Our services" title="End-to-end technology from one trusted partner" text="We design, build, secure and support the technology your business runs on." />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
-              <Link key={s.id} href={`/services#${s.id}`} className="group rounded-2xl border border-line bg-white shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)] p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-28px_rgba(11,21,51,.35)]" {...reveal("scale")}>
-                <div className="flex items-start justify-between">
-                  <span className="grid size-12 place-items-center rounded-lg bg-navy text-white"><Icon name={s.icon} className="size-6" /></span>
-                  <span className="font-heading text-[15px] font-bold text-line">{String(i + 1).padStart(2, "0")}</span>
+              <Link key={s.id} href={`/services#${s.id}`} className="card card-lift group flex flex-col overflow-hidden" {...reveal("scale")}>
+                <CardPhoto src={s.image}><PhotoBadge><Icon name={s.icon} className="size-[22px]" /></PhotoBadge></CardPhoto>
+                <div className="flex flex-1 flex-col p-7">
+                  <span className="font-heading text-[13px] font-bold text-muted">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-1.5 text-[20px] font-bold leading-snug">{s.name}</h3>
+                  <p className="mt-3 flex-1 text-[15px] leading-relaxed">{s.summary}</p>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-navy">
+                    Learn more <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+                  </span>
                 </div>
-                <h3 className="mt-7 text-[20px] font-bold leading-snug">{s.name}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed">{s.summary}</p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-navy">
-                  Learn more <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-                </span>
               </Link>
             ))}
           </div>
@@ -124,9 +136,9 @@ export default async function Home() {
         <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <div className="relative">
             <div className="relative aspect-[4/3.4] overflow-hidden rounded-2xl" {...reveal("mask-up")}>
-              <Image src={photos.fieldEngineer} alt="SuperLink field engineer installing network cabling" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
+              <Image src={photos.fieldEngineer} alt="SuperLink field engineer testing network equipment on site" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
             </div>
-            <div {...reveal("up", 0.5)} className="absolute -bottom-6 -right-2 rounded-xl border border-line bg-white px-6 py-5 shadow-[0_24px_48px_-20px_rgba(11,21,51,.35)] sm:-right-6">
+            <div {...reveal("up", 0.5)} className="absolute -bottom-6 -right-2 card-sm px-6 py-5 sm:-right-6">
               <p className="font-heading text-[30px] font-extrabold leading-none text-navy">2,000+</p>
               <p className="mt-1.5 text-[13.5px]">Links delivered across India</p>
             </div>
@@ -158,7 +170,7 @@ export default async function Home() {
           </div>
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {industries.filter((i) => i.image).map((ind) => (
-              <Link key={ind.name} href="/industries" className="group overflow-hidden rounded-2xl border border-line bg-white shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)]" {...reveal("up")}>
+              <Link key={ind.name} href="/industries" className="card card-lift group overflow-hidden" {...reveal("up")}>
                 <div className="relative aspect-[16/10] overflow-hidden" {...reveal("mask-up")}>
                   <Image src={ind.image!} alt={ind.name} fill sizes="(min-width:768px) 380px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                 </div>
@@ -167,17 +179,6 @@ export default async function Home() {
                   <p className="mt-2 text-[15px]">{ind.summary}</p>
                   <p className="mt-4 text-[14px] font-semibold text-navy">{ind.solution} →</p>
                 </div>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-6 grid gap-6 md:grid-cols-3">
-            {industries.filter((i) => !i.image).map((ind) => (
-              <Link key={ind.name} href="/industries" className="flex gap-4 rounded-2xl border border-line bg-white shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)] p-6 transition-colors hover:border-navy/30" {...reveal("up")}>
-                <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-navy-50 text-navy"><Icon name={ind.icon} className="size-[22px]" /></span>
-                <span>
-                  <span className="block font-heading text-[17px] font-bold text-ink">{ind.name}</span>
-                  <span className="mt-1 block text-[14.5px]">{ind.summary}</span>
-                </span>
               </Link>
             ))}
           </div>
@@ -203,13 +204,50 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* HOW IT STARTS: a sample first chat on WhatsApp */}
+      <section className="bg-mist py-24 lg:py-32">
+        <div className="container-x">
+          <SectionHeading label="How it starts" title="It all starts with a simple hello" text="You don't need a detailed brief. Message us on WhatsApp, tell us where you are today, and we will take it from there." />
+
+          <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="card min-w-0 overflow-hidden lg:col-span-7" {...reveal("left")}>
+              <WhatsAppChat />
+            </div>
+
+            <div className="min-w-0 lg:col-span-5">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-muted" {...reveal("fade")}>What happens next</p>
+              <ol className="mt-4 flex flex-col gap-4">
+                {firstSteps.map((step) => (
+                  <li key={step.number} className="card-sm card-lift flex items-start gap-4 px-5 py-4" {...reveal("right")}>
+                    <span className="font-heading text-[30px] font-extrabold leading-none tracking-[-0.04em] text-navy">{step.number}</span>
+                    <span className="pt-0.5">
+                      <span className="block font-heading text-[17px] font-bold text-ink">{step.title}</span>
+                      <span className="mt-1 block text-[14.5px] leading-relaxed">{step.body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3" {...reveal("up")}>
+                <a href={company.whatsappHref} target="_blank" rel="noopener" className="group inline-flex items-center gap-2 text-[15px] font-semibold text-navy">
+                  Start with a message
+                  <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                </a>
+                <a href={company.phoneHref} className="text-[15px] font-medium text-muted underline underline-offset-4 transition-colors hover:text-navy">
+                  Or call {company.phone}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* TESTIMONIALS */}
       <section className="border-t border-line py-24 lg:py-32">
         <div className="container-x">
           <SectionHeading label="Client voices" title="Trusted by growing businesses" />
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {testimonials.map((t) => (
-              <figure key={t.name} className="flex flex-col rounded-2xl border border-line bg-white shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)] p-8" {...reveal("up")}>
+              <figure key={t.name} className="card flex flex-col p-8" {...reveal("up")}>
                 <Quote className="size-8 text-navy/20" aria-hidden />
                 <blockquote className="mt-5 flex-1 text-[16.5px] leading-relaxed text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
                 <figcaption className="mt-8 flex items-center gap-3 border-t border-line pt-6">
@@ -227,22 +265,35 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="pb-24 lg:pb-32">
-        <div className="container-x">
-          <div className="relative overflow-hidden rounded-2xl bg-navy px-8 py-16 sm:px-14 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:py-20" {...reveal("mask-up")}>
-            <div className="max-w-[640px]" data-reveal-child>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#9fd97f]">Free 30-minute business automation audit</p>
-              <h2 className="mt-4 text-[32px] font-extrabold leading-[1.15] text-white sm:text-[42px]">Still running your business on Excel, paper &amp; WhatsApp?</h2>
-              <p className="mt-5 text-[17px] leading-relaxed text-white/75">We&apos;ll map your workflow and show you exactly what to automate first. Free, no obligation.</p>
-            </div>
-            <div className="mt-10 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
-              <Button href="/contact" variant="white">Book my free audit</Button>
-              <Button href={company.whatsappHref} variant="ghost" external>WhatsApp us</Button>
-            </div>
+      {/* BOOK A DEMO: pick a day and a time (Sosial booking calendar) */}
+      <section id="book" className="relative overflow-hidden border-t border-line bg-white py-24 lg:py-32">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid-dark" />
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-green/10 blur-[110px] sm:size-[42rem]" />
+        <div className="container-x relative">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="flex items-center justify-center gap-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-navy" data-rail="Get in touch" {...reveal("fade")}>
+              <span className="h-px w-8 bg-green" aria-hidden />
+              Get in touch
+            </p>
+            <h2 className="mt-6 text-[clamp(2.4rem,5.4vw,4.4rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-ink" {...reveal("rise")}>
+              Find a time to <span className="text-navy">talk.</span>
+            </h2>
+            <p className="mx-auto mt-6 max-w-xl text-[16.5px] leading-relaxed text-body sm:text-[17.5px]" {...reveal("up")}>
+              Book a free 30 min demo call. No pitch, no pressure. Just an honest look at how your business runs today and what to automate first.
+            </p>
+          </div>
+          <div className="mt-12" {...reveal("scale")}>
+            <BookingCalendar email={company.email} />
           </div>
         </div>
       </section>
+
+      {/* CLOSING CTA: "Let's Build Together" (Sosial style) */}
+      <CtaBand
+        kicker="Free 30-minute business automation audit"
+        text="Still running your business on Excel, paper & WhatsApp? We'll map your workflow and show you exactly what to automate first. Free, no obligation."
+        cta="Book my free audit"
+      />
       {/* Arms the scroll reveals once this page is hydrated */}
       <RevealController />
     </>

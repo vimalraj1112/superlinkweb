@@ -9,7 +9,7 @@ import { Icon } from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import { RevealController } from "@/components/motion/RevealController";
 import { reveal } from "@/components/motion/reveal";
-import { Button, SectionHeading } from "@/components/ui";
+import { Button, CardPhoto, PhotoBadge, SectionHeading } from "@/components/ui";
 import { products as productSlugs } from "@/content/site";
 import { getContent } from "@/lib/content";
 
@@ -107,7 +107,7 @@ async function ProductContent({ params }: { params: PageProps<"/products/[slug]"
             <SectionHeading label="Features" title={`Everything ${product.name} does for you`} text="Every module works together, so your team enters information once and sees it everywhere." />
             <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {detail.features.map((f, i) => (
-                <div key={f.title} className="group rounded-2xl border border-line bg-white p-8 shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(11,21,51,.35)]" {...reveal("scale")}>
+                <div key={f.title} className="card card-lift group p-8" {...reveal("scale")}>
                   <div className="flex items-center justify-between">
                     <span className="grid size-12 place-items-center rounded-lg bg-navy-50 text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-white"><Icon name={product.icon} className="size-6" /></span>
                     <span className="font-heading text-[15px] font-bold text-line">{String(i + 1).padStart(2, "0")}</span>
@@ -125,7 +125,7 @@ async function ProductContent({ params }: { params: PageProps<"/products/[slug]"
       <section className="bg-mist py-20 lg:py-28">
         <div className="container-x grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           {product.image && (
-            <div className="relative aspect-[4/3.2] overflow-hidden rounded-2xl shadow-[0_30px_60px_-30px_rgba(11,21,51,.4)]" {...reveal("mask-up")}>
+            <div className="relative aspect-[4/3.2] overflow-hidden rounded-2xl media-frame" {...reveal("mask-up")}>
               <Image src={product.image} alt="" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
             </div>
           )}
@@ -133,7 +133,7 @@ async function ProductContent({ params }: { params: PageProps<"/products/[slug]"
             <SectionHeading label="At a glance" title="Why teams choose it" />
             <ul className="mt-9 space-y-4">
               {product.highlights.map((h) => (
-                <li key={h} className="flex gap-3 rounded-xl border border-line bg-white p-5 text-[15.5px] font-medium text-ink shadow-[0_10px_26px_-14px_rgba(11,21,51,.18)]" {...reveal("right")}>
+                <li key={h} className="card-sm flex gap-3 p-5 text-[15.5px] font-medium text-ink" {...reveal("right")}>
                   <CircleCheck className="mt-0.5 size-5 shrink-0 text-green" aria-hidden />{h}
                 </li>
               ))}
@@ -154,12 +154,14 @@ async function ProductContent({ params }: { params: PageProps<"/products/[slug]"
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {others.map((p) => (
-              <Link key={p.slug} href={`/products/${p.slug}`} className="group flex flex-col rounded-2xl border border-line bg-white p-7 shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(11,21,51,.35)]" {...reveal("up")}>
-                <span className="grid size-11 place-items-center rounded-lg bg-navy-50 text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-white"><Icon name={p.icon} className="size-[22px]" /></span>
-                <p className="mt-6 text-[12.5px] font-semibold uppercase tracking-[0.1em] text-muted">{p.category}</p>
-                <h3 className="mt-1.5 text-[21px] font-bold">{p.name}</h3>
-                <p className="mt-2.5 flex-1 text-[15px] leading-relaxed">{p.summary}</p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-navy">Learn more <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden /></span>
+              <Link key={p.slug} href={`/products/${p.slug}`} className="card card-lift group flex flex-col overflow-hidden" {...reveal("up")}>
+                {p.image && <CardPhoto src={p.image}><PhotoBadge><Icon name={p.icon} className="size-[22px]" /></PhotoBadge></CardPhoto>}
+                <div className="flex flex-1 flex-col p-7">
+                  <p className="text-[12.5px] font-semibold uppercase tracking-[0.1em] text-muted">{p.category}</p>
+                  <h3 className="mt-1.5 text-[21px] font-bold">{p.name}</h3>
+                  <p className="mt-2.5 flex-1 text-[15px] leading-relaxed">{p.summary}</p>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-navy">Learn more <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden /></span>
+                </div>
               </Link>
             ))}
           </div>

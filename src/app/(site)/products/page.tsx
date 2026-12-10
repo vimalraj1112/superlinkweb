@@ -44,16 +44,16 @@ export default async function ProductsPage() {
 
       {/* Featured */}
       <section className="py-20 lg:py-28" id="all-products">
-        <div className="container-x">
+        <div className="container-x" data-rail="All products">
           <Link
             href={`/products/${featured.slug}`}
-            className="group grid overflow-hidden rounded-2xl border border-line bg-white shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(11,21,51,.35)] lg:grid-cols-2"
+            className="card card-lift group grid overflow-hidden lg:grid-cols-2"
             {...reveal("scale")}
           >
             <div className="relative min-h-[300px] overflow-hidden" {...reveal("mask-left")}>
               <Image src={featured.image!} alt="Doctor using MediSync AI" fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
               {featured.stat && (
-                <div className="absolute bottom-5 left-5 rounded-xl bg-white/95 px-5 py-4 shadow-lg backdrop-blur">
+                <div className="absolute bottom-5 left-5 card-sm px-5 py-4">
                   <p className="font-heading text-[28px] font-extrabold leading-none text-navy">{featured.stat.value}</p>
                   <p className="mt-1 text-[13px]">{featured.stat.label}</p>
                 </div>
@@ -83,7 +83,7 @@ export default async function ProductsPage() {
               <Link
                 key={p.slug}
                 href={`/products/${p.slug}`}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(11,21,51,.35)]"
+                className="card card-lift group flex flex-col overflow-hidden"
                 {...reveal("up")}
               >
                 {p.image && (
@@ -114,7 +114,7 @@ export default async function ProductsPage() {
           <SectionHeading center label="Why our products" title="Software that fits, from people who stay" />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map((p, i) => (
-              <div key={p.title} className="rounded-2xl border border-line bg-white p-7 shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)]" {...reveal("scale")}>
+              <div key={p.title} className="card p-7" {...reveal("scale")}>
                 <span className="font-heading text-[15px] font-bold text-green">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-4 text-[19px] font-bold">{p.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed">{p.text}</p>

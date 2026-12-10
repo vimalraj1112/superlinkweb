@@ -14,6 +14,15 @@
   --color-muted: #6b7280;
   --color-line: #e5e8ef;
   --color-mist: #f6f8fb;
+  --color-paper: #ffffff;
+
+  /* Hard offset shadows (the Sosial button and card style, in SuperLink ink) */
+  --shadow-hard-xs: 2px 2px 0 0 var(--color-ink);
+  --shadow-hard-sm: 3px 3px 0 0 var(--color-ink);
+  --shadow-hard: 5px 5px 0 0 var(--color-ink);
+  --shadow-hard-lg: 7px 7px 0 0 var(--color-ink);
+
+  --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -35,11 +44,51 @@
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[1360px] px-5 sm:px-8;
   }
   .label {
     @apply font-sans text-[13px] font-semibold uppercase tracking-[0.12em] text-navy;
   }
+  /* --- Cards: ink border with a hard offset shadow (from Sosial) ------- */
+  .card {
+    background-color: #fff;
+    border: 2px solid var(--color-ink);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-hard);
+  }
+  .card-sm {
+    background-color: #fff;
+    border: 2px solid var(--color-ink);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-hard-sm);
+  }
+  /* Photo frames get the same border and shadow. */
+  .media-frame {
+    border: 2px solid var(--color-ink);
+    box-shadow: var(--shadow-hard);
+  }
+  /* Cards that are links lift towards the pointer and press in on click. */
+  .card-lift {
+    transition:
+      transform 0.28s var(--ease-brand),
+      box-shadow 0.28s var(--ease-brand),
+      background-color 0.28s var(--ease-brand);
+  }
+  .card-lift:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-hard-lg);
+  }
+  .card-lift:active {
+    transform: translate(1px, 1px);
+    box-shadow: var(--shadow-hard-xs);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-lift:hover,
+    .card-lift:active {
+      transform: none;
+    }
+  }
+
   .accent-line {
     @apply block h-[3px] w-12 rounded-full;
     background: linear-gradient(90deg, #0b3a9e, #4cb51a);
@@ -138,7 +187,8 @@ html.reveal-armed [data-reveal]:not([data-revealed]) { opacity: 0; }
   }
   .hero[data-ready] .hero-in { opacity: 1; translate: 0 0; }
   .hero .hero-mask { clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--reveal-mask-ease) 0.2s; }
-  .hero[data-ready] .hero-mask { clip-path: inset(0 0 0 0); }
+  /* Ends just outside the box so the frame's offset shadow is not clipped. */
+  .hero[data-ready] .hero-mask { clip-path: inset(0 -12px -12px 0); }
   .hero .hero-zoom { scale: 1.14; transition: scale 1.6s var(--reveal-ease) 0.2s; }
   .hero[data-ready] .hero-zoom { scale: 1; }
 }
@@ -175,4 +225,14 @@ html.reveal-armed [data-reveal]:not([data-revealed]) { opacity: 0; }
   pointer-events: none;
   opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ================= Site cursor (from Sosial) =================
+   The custom pointer is the only pointer on fine-pointer devices. It sits
+   outside the layers so no utility can switch the native one back on. */
+@media (any-pointer: fine) {
+  html.has-site-cursor,
+  html.has-site-cursor * {
+    cursor: none;
+  }
 }

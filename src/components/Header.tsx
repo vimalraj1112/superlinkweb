@@ -3,27 +3,33 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
-import { ChevronDown, Mail, Menu, Phone, X } from "lucide-react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import { nav, products } from "@/content/site";
-import { Icon } from "./Icon";
+import { cn } from "@/lib/utils";
+import { Icon, WhatsAppIcon } from "./Icon";
 
-export function Logo({ className = "" }: { className?: string }) {
+export function Logo({ className = "", compact = false, light = false }: { className?: string; compact?: boolean; light?: boolean }) {
   return (
-    <Link href="/" className={`flex items-center gap-2.5 ${className}`} aria-label="SuperLink IT Services Pvt. Ltd. home">
-      <Image src="/logo-mark.png" alt="" width={40} height={39} priority />
+    <Link href="/" className={cn("flex items-center gap-2.5 transition-opacity hover:opacity-80", className)} aria-label="SuperLink IT Services Pvt. Ltd. home">
+      <Image src="/logo-mark.png" alt="" width={40} height={39} priority className={compact ? "h-8 w-auto" : undefined} />
       <span className="leading-none">
-        <span className="block font-heading text-[21px] font-extrabold tracking-[-0.02em] text-navy">SuperLink</span>
-        <span className="mt-1 block whitespace-nowrap text-[10px] font-semibold tracking-[0.16em] text-green">IT SERVICES PVT. LTD.</span>
+        <span className={cn("block font-heading font-extrabold tracking-[-0.02em]", compact ? "text-[18px]" : "text-[21px]", light ? "text-white" : "text-navy")}>SuperLink</span>
+        <span className={cn("block whitespace-nowrap font-semibold tracking-[0.16em] text-green", compact ? "mt-0.5 text-[8.5px]" : "mt-1 text-[10px]")}>IT SERVICES PVT. LTD.</span>
       </span>
     </Link>
   );
 }
 
-export type HeaderContact = { phone: string; phoneHref: string; email: string };
+export type HeaderContact = { phone: string; phoneHref: string; email: string; whatsappHref: string };
 
 type IsActive = (href: string) => boolean;
 const noneActive: IsActive = () => false;
+
+/** Nav link with the Sosial underline that draws in from the left on hover. */
+const navLinkClass =
+  "relative inline-flex items-center gap-1.5 px-3 py-2 text-[0.875rem] font-medium transition-colors after:pointer-events-none after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-[var(--ease-brand)] after:content-[''] hover:text-navy hover:after:scale-x-100 focus-visible:after:scale-x-100";
 
 /**
  * The current URL is only known at request time on dynamic routes, so the parts
@@ -44,117 +50,227 @@ function ActiveMobileNav(props: { contact: HeaderContact; close: () => void }) {
 }
 
 /** Contact details come from the server (editable in the admin panel). */
-export default function Header({ contact: company }: { contact: HeaderContact }) {
+export default function Header({ contact }: { contact: HeaderContact }) {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const reduced = useReducedMotion();
+
+  // Lock the page (and pause the smooth scroll) while the mobile menu is open.
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    window.dispatchEvent(new CustomEvent("superlink:scroll-lock", { detail: { locked: open } }));
+    return () => {
+      document.documentElement.style.overflow = "";
+      window.dispatchEvent(new CustomEvent("superlink:scroll-lock", { detail: { locked: false } }));
+    };
+  }, [open]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-  }, [open]);
+  const roundIcon = "hidden size-9 place-items-center rounded-full border-2 border-ink/20 text-ink transition-colors hover:border-navy hover:text-navy xl:grid";
 
   return (
     <>
-      {/* utility bar */}
-      <div className="hidden border-b border-line bg-mist text-[13px] text-muted md:block">
-        <div className="mx-auto flex h-10 w-full max-w-[1440px] items-center justify-between px-4 sm:px-6">
-          <p>Software · AI · Cloud · Cybersecurity · Connectivity, from Bengaluru to all of India</p>
-          <div className="flex items-center gap-6">
-            <a href={company.phoneHref} className="flex items-center gap-1.5 hover:text-navy"><Phone className="size-3.5" aria-hidden />{company.phone}</a>
-            <a href={`mailto:${company.email}`} className="flex items-center gap-1.5 hover:text-navy"><Mail className="size-3.5" aria-hidden />{company.email}</a>
-          </div>
-        </div>
-      </div>
-
-      <header className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur transition-shadow duration-300 ${scrolled ? "border-line shadow-[0_6px_24px_-12px_rgba(11,21,51,.18)]" : "border-transparent"}`}>
-        <div className="mx-auto flex h-[76px] w-full max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6">
-          <Logo />
+      <header className="sticky top-0 z-50 border-b border-ink/10 bg-white/92 text-ink backdrop-blur-md">
+        <div className="mx-auto flex h-16 w-full max-w-[1360px] items-center justify-between gap-5 px-5 sm:px-8 lg:h-[4.25rem]">
+          <Logo compact className="shrink-0" />
 
           <Suspense fallback={<DesktopNav isActive={noneActive} />}>
             <ActiveDesktopNav />
           </Suspense>
 
-          <div className="flex items-center gap-3">
-            <Link href="/contact" className="hidden h-11 items-center whitespace-nowrap rounded-lg bg-navy px-5 text-[15px] font-semibold text-white transition-colors hover:bg-navy-700 sm:inline-flex">
-              Book a Demo
-            </Link>
-            <button onClick={() => setOpen(!open)} className="grid size-11 place-items-center rounded-lg border border-line text-ink lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
-              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          <div className="flex items-center gap-2 lg:ml-3">
+            <a href={contact.phoneHref} aria-label="Call SuperLink" className={roundIcon}>
+              <Phone className="size-4" strokeWidth={1.8} aria-hidden />
+            </a>
+            <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Message SuperLink on WhatsApp" className={roundIcon}>
+              <WhatsAppIcon className="size-[1.05rem]" />
+            </a>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label="Open menu"
+              className="grid size-9 place-items-center rounded-full border-2 border-ink/20 text-ink transition-colors hover:border-ink lg:hidden"
+            >
+              <Menu className="size-5" strokeWidth={1.8} />
             </button>
           </div>
         </div>
-
-        {open && (
-          <div className="fixed inset-x-0 bottom-0 top-[76px] overflow-y-auto bg-white lg:hidden">
-            <Suspense fallback={<MobileNav contact={company} close={() => setOpen(false)} isActive={noneActive} />}>
-              <ActiveMobileNav contact={company} close={() => setOpen(false)} />
-            </Suspense>
-          </div>
-        )}
       </header>
+
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            initial={reduced ? false : { opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            data-lenis-prevent
+            className="fixed inset-0 z-[70] flex flex-col overflow-y-auto bg-white text-ink lg:hidden"
+          >
+            <div className="flex h-16 shrink-0 items-center justify-between px-5 sm:px-8">
+              <Logo compact />
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close menu"
+                autoFocus
+                className="grid size-10 place-items-center rounded-full border-2 border-ink/20 text-ink"
+              >
+                <X className="size-5" strokeWidth={1.6} />
+              </button>
+            </div>
+            <Suspense fallback={<MobileNav contact={contact} close={() => setOpen(false)} isActive={noneActive} />}>
+              <ActiveMobileNav contact={contact} close={() => setOpen(false)} />
+            </Suspense>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </>
   );
 }
 
 function DesktopNav({ isActive }: { isActive: IsActive }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeTimer = useRef<number | null>(null);
+  const reduced = useReducedMotion();
+
+  const show = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    setMenuOpen(true);
+  };
+  const hideSoon = () => {
+    closeTimer.current = window.setTimeout(() => setMenuOpen(false), 160);
+  };
+
   return (
-    <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
-      {nav.map((item) =>
-        item.href === "/products" ? (
-          <div key={item.href} className="group relative">
-            <Link href={item.href} className={`flex h-10 items-center gap-1 rounded-md px-2.5 text-[14.5px] font-medium xl:px-3.5 xl:text-[15px] transition-colors hover:text-navy ${isActive(item.href) ? "text-navy" : "text-ink"}`}>
+    <nav className="ml-auto hidden items-center gap-0.5 lg:flex" aria-label="Main">
+      {nav.map((item) => {
+        const active = isActive(item.href);
+        const tone = active ? "text-navy after:scale-x-100" : "text-ink";
+        if (item.href !== "/products") {
+          return (
+            <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={cn(navLinkClass, tone)}>
               {item.label}
-              <ChevronDown className="size-4 transition-transform duration-300 group-hover:rotate-180" aria-hidden />
             </Link>
-            <div className="invisible absolute left-1/2 top-full w-[560px] -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              <div className="grid grid-cols-2 gap-1 rounded-xl border border-line bg-white p-3 shadow-[0_24px_48px_-16px_rgba(11,21,51,.22)]">
-                {products.map((p) => (
-                  <Link key={p.slug} href={`/products/${p.slug}`} className="flex gap-3 rounded-lg p-3 transition-colors hover:bg-mist">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-navy-50 text-navy"><Icon name={p.icon} className="size-[18px]" /></span>
-                    <span>
-                      <span className="block text-[14.5px] font-semibold text-ink">{p.name}</span>
-                      <span className="block text-[13px] leading-snug text-muted">{p.category}</span>
-                    </span>
-                  </Link>
-                ))}
-                <Link href="/products" className="col-span-2 mt-1 rounded-lg bg-mist px-4 py-3 text-[14px] font-semibold text-navy hover:bg-navy-50">View all products →</Link>
-              </div>
-            </div>
+          );
+        }
+        return (
+          <div
+            key={item.href}
+            className="relative"
+            onMouseEnter={show}
+            onMouseLeave={hideSoon}
+            onFocus={show}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setMenuOpen(false);
+            }}
+          >
+            <Link href={item.href} aria-current={active ? "page" : undefined} aria-expanded={menuOpen} className={cn(navLinkClass, menuOpen ? "text-navy after:scale-x-100" : tone)}>
+              {item.label}
+              <ChevronDown aria-hidden className={cn("size-3.5 transition-transform duration-300", menuOpen && "rotate-180")} strokeWidth={1.8} />
+            </Link>
+            <AnimatePresence>
+              {menuOpen ? (
+                <motion.div
+                  initial={reduced ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute left-1/2 top-[calc(100%+0.6rem)] w-[40rem] -translate-x-1/2 rounded-2xl border-2 border-ink bg-white p-3 text-ink shadow-hard-lg"
+                >
+                  <div className="grid grid-cols-2 gap-1">
+                    {products.map((p) => (
+                      <Link key={p.slug} href={`/products/${p.slug}`} onClick={() => setMenuOpen(false)} className="group flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-mist">
+                        <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg border border-ink/15 bg-navy-50 text-navy transition-colors group-hover:bg-navy group-hover:text-white">
+                          <Icon name={p.icon} className="size-[18px]" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block font-heading text-[0.95rem] font-semibold">{p.name}</span>
+                          <span className="mt-0.5 block text-[0.75rem] leading-snug text-muted">{p.category}</span>
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                  <div className="mt-2 flex items-center justify-between border-t border-line px-3 pt-3">
+                    <p className="text-[0.7rem] uppercase tracking-[0.12em] text-muted">Ready-to-use platforms</p>
+                    <Link href="/products" onClick={() => setMenuOpen(false)} className="group inline-flex items-center gap-1.5 text-[0.78rem] font-semibold text-navy">
+                      View all products
+                      <ArrowUpRight aria-hidden className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.8} />
+                    </Link>
+                  </div>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
           </div>
-        ) : (
-          <Link key={item.href} href={item.href} className={`relative flex h-10 items-center rounded-md px-2.5 text-[14.5px] font-medium xl:px-3.5 xl:text-[15px] transition-colors hover:text-navy ${isActive(item.href) ? "text-navy" : "text-ink"}`}>
-            {item.label}
-            {isActive(item.href) && <span className="absolute inset-x-2.5 -bottom-[18px] xl:inset-x-3.5 h-[2px] bg-navy" />}
-          </Link>
-        )
-      )}
+        );
+      })}
     </nav>
   );
 }
 
 function MobileNav({ contact, close, isActive }: { contact: HeaderContact; close: () => void; isActive: IsActive }) {
   return (
-    <nav className="container-x flex flex-col py-6" aria-label="Mobile">
-      {nav.map((item) => (
-        <div key={item.href}>
-          <Link href={item.href} onClick={close} className={`block border-b border-line py-4 font-heading text-xl font-semibold ${isActive(item.href) ? "text-navy" : "text-ink"}`}>{item.label}</Link>
-          {item.href === "/products" && (
-            <div className="grid grid-cols-2 gap-x-4 border-b border-line py-3">
-              {products.map((p) => (
-                <Link key={p.slug} href={`/products/${p.slug}`} onClick={close} className="py-2 text-[15px] text-body">{p.name}</Link>
-              ))}
-            </div>
-          )}
+    <div className="flex flex-1 flex-col justify-between px-5 pb-10 pt-6 sm:px-8">
+      <nav aria-label="Mobile" className="flex flex-col">
+        {nav.map((item, index) => (
+          <div key={item.href} className="border-b border-line">
+            <Link
+              href={item.href}
+              onClick={close}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={cn(
+                "flex items-baseline justify-between py-4 font-heading text-3xl font-semibold tracking-[-0.03em] transition-colors",
+                isActive(item.href) ? "text-navy" : "text-ink hover:text-navy",
+              )}
+            >
+              {item.label}
+              <span className="font-mono text-[0.65rem] tracking-widest text-muted">0{index + 1}</span>
+            </Link>
+            {item.href === "/products" && (
+              <div className="grid grid-cols-2 gap-x-4 gap-y-2 pb-5">
+                {products.map((p) => (
+                  <Link key={p.slug} href={`/products/${p.slug}`} onClick={close} className="text-[0.82rem] leading-snug text-body transition-colors hover:text-navy">
+                    {p.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </nav>
+
+      <div className="mt-10 flex flex-col gap-4">
+        <Link
+          href="/contact"
+          onClick={close}
+          className="flex h-14 items-center justify-between rounded-full border-2 border-ink bg-navy px-6 text-[0.9rem] font-semibold text-white shadow-hard-sm transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-hard"
+        >
+          Book a free demo
+          <ArrowUpRight aria-hidden className="size-4" strokeWidth={2} />
+        </Link>
+        <div className="grid grid-cols-2 gap-3">
+          <a href={contact.phoneHref} className="flex h-12 items-center justify-center gap-2 rounded-full border-2 border-ink/20 text-[0.85rem] font-medium text-ink">
+            <Phone aria-hidden className="size-4" strokeWidth={1.8} /> Call
+          </a>
+          <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-full border-2 border-ink/20 text-[0.85rem] font-medium text-ink">
+            <WhatsAppIcon className="size-4" /> WhatsApp
+          </a>
         </div>
-      ))}
-      <Link href="/contact" onClick={close} className="mt-6 inline-flex h-12 items-center justify-center rounded-lg bg-navy font-semibold text-white">Book a Demo</Link>
-      <a href={contact.phoneHref} className="mt-3 inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-line font-semibold text-ink"><Phone className="size-4" />{contact.phone}</a>
-    </nav>
+        <p className="text-[0.78rem] leading-relaxed text-muted">
+          Prefer to write?{" "}
+          <a className="font-semibold text-navy underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a>
+        </p>
+      </div>
+    </div>
   );
 }

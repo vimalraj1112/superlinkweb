@@ -7,19 +7,12 @@ import { Icon } from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import { RevealController } from "@/components/motion/RevealController";
 import { reveal } from "@/components/motion/reveal";
-import { industries, industryDetails, photos } from "@/content/site";
+import { industries, industryDetails } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Industries",
   description:
     "Software and IT for healthcare, education, retail & hospitality, ISPs & telecom, multi-branch enterprises and IT operations, from SuperLink IT Services.",
-};
-
-/** Photos for the industries that have none in the shared list. */
-const fallbackPhotos: Record<string, string> = {
-  "ISPs & Telecom": photos.ispTechnician,
-  "Multi-branch Enterprises": photos.building,
-  "IT Operations": photos.serverRack,
 };
 
 export default function IndustriesPage() {
@@ -33,15 +26,15 @@ export default function IndustriesPage() {
       />
 
       <section className="py-20 lg:py-28">
-        <div className="container-x grid gap-8 md:grid-cols-2">
+        <div className="container-x grid gap-8 md:grid-cols-2" data-rail="Our sectors">
           {industries.map((ind) => {
             const detail = industryDetails[ind.name];
-            const img = ind.image ?? fallbackPhotos[ind.name];
+            const img = ind.image;
             return (
-              <article key={ind.name} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)] transition-shadow duration-300 hover:shadow-[0_30px_60px_-30px_rgba(11,21,51,.35)]" {...reveal("up")}>
+              <article key={ind.name} className="card card-lift group flex flex-col overflow-hidden" {...reveal("up")}>
                 <div className="relative aspect-[16/8] overflow-hidden" {...reveal("mask-up")}>
                   {img && <Image src={img} alt={ind.name} fill sizes="(min-width:768px) 580px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />}
-                  <span className="absolute left-5 top-5 grid size-12 place-items-center rounded-xl bg-white text-navy shadow-lg"><Icon name={ind.icon} className="size-6" /></span>
+                  <span className="absolute left-5 top-5 grid size-12 place-items-center rounded-xl border-2 border-ink bg-white text-navy shadow-hard-xs"><Icon name={ind.icon} className="size-6" /></span>
                 </div>
                 <div className="flex flex-1 flex-col p-8">
                   <h2 className="text-[26px] font-bold">{ind.name}</h2>

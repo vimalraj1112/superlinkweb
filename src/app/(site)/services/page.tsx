@@ -7,22 +7,13 @@ import PageHero from "@/components/PageHero";
 import { RevealController } from "@/components/motion/RevealController";
 import { reveal } from "@/components/motion/reveal";
 import { Button, SectionHeading } from "@/components/ui";
-import { photos, process, whyUs } from "@/content/site";
+import { process, whyUs } from "@/content/site";
 import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
     "Custom software, AI & automation, cloud & managed IT, cybersecurity, websites & SEO and digital marketing from SuperLink IT Services, Bengaluru.",
-};
-
-const servicePhotos: Record<string, string> = {
-  software: photos.officeTeam,
-  ai: photos.meeting,
-  cloud: photos.serverRack,
-  security: photos.building,
-  web: photos.heroTeam,
-  marketing: photos.retail,
 };
 
 export default async function ServicesPage() {
@@ -51,12 +42,12 @@ export default async function ServicesPage() {
         {services.map((s, i) => (
           <section key={s.id} id={s.id} className="scroll-mt-28 py-10 lg:py-14">
             <div className={`container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-[0_30px_60px_-30px_rgba(11,21,51,.4)]" {...reveal(i % 2 ? "mask-right" : "mask-left")}>
-                <Image src={servicePhotos[s.id]} alt="" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
-                <span className="absolute left-5 top-5 grid size-14 place-items-center rounded-xl bg-white text-navy shadow-lg"><Icon name={s.icon} className="size-7" /></span>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl media-frame" {...reveal(i % 2 ? "mask-right" : "mask-left")}>
+                <Image src={s.image} alt="" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
+                <span className="absolute left-5 top-5 grid size-14 place-items-center rounded-xl border-2 border-ink bg-white text-navy shadow-hard-xs"><Icon name={s.icon} className="size-7" /></span>
               </div>
               <div>
-                <p className="label flex items-center gap-3" {...reveal("fade")}>
+                <p className="label flex items-center gap-3" data-rail={s.short} {...reveal("fade")}>
                   <span className="font-heading text-green">{String(i + 1).padStart(2, "0")}</span>
                   <span className="h-px w-8 bg-green" aria-hidden />
                   {s.short}
@@ -65,7 +56,7 @@ export default async function ServicesPage() {
                 <p className="mt-4 text-[17px] leading-relaxed" {...reveal("up")}>{s.summary}</p>
                 <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                   {s.points.map((pt) => (
-                    <li key={pt} className="flex gap-3 rounded-xl border border-line bg-white p-4 text-[15px] font-medium text-ink shadow-[0_10px_26px_-14px_rgba(11,21,51,.18)]" {...reveal(i % 2 ? "left" : "right")}>
+                    <li key={pt} className="card-sm flex gap-3 p-4 text-[15px] font-medium text-ink" {...reveal(i % 2 ? "left" : "right")}>
                       <CircleCheck className="mt-0.5 size-[18px] shrink-0 text-green" aria-hidden />{pt}
                     </li>
                   ))}
@@ -100,7 +91,7 @@ export default async function ServicesPage() {
           <SectionHeading label="Why SuperLink" title="One team, from first idea to 24x7 support" />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {whyUs.map((w) => (
-              <div key={w.title} className="rounded-2xl border border-line bg-white p-7 shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)]" {...reveal("scale")}>
+              <div key={w.title} className="card p-7" {...reveal("scale")}>
                 <span className="block h-1 w-10 rounded-full bg-linear-to-r from-navy to-green" aria-hidden />
                 <h3 className="mt-6 text-[19px] font-bold">{w.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed">{w.text}</p>

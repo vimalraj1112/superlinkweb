@@ -32,7 +32,7 @@ export default async function ContactPage() {
       />
 
       <section className="py-16 lg:py-24">
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.45fr] lg:gap-14">
+        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.45fr] lg:gap-14" data-rail="Talk to us">
           {/* Ways to reach us */}
           <div className="space-y-4">
             {ways.map((w) => (
@@ -40,7 +40,7 @@ export default async function ContactPage() {
                 key={w.label}
                 href={w.href}
                 {...(w.external ? { target: "_blank", rel: "noopener" } : {})}
-                className="group flex items-center gap-4 rounded-2xl border border-line bg-white p-6 shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)] transition-all duration-300 hover:-translate-y-0.5 hover:border-navy/30"
+                className="card card-lift group flex items-center gap-4 p-6"
                 {...reveal("left")}
               >
                 <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy text-white"><w.icon className="size-5" /></span>
@@ -50,14 +50,14 @@ export default async function ContactPage() {
                 </span>
               </a>
             ))}
-            <div className="flex gap-4 rounded-2xl border border-line bg-white p-6 shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)]" {...reveal("left")}>
+            <div className="card flex gap-4 p-6" {...reveal("left")}>
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy-50 text-navy"><MapPin className="size-5" /></span>
               <span>
                 <span className="block text-[13px] font-semibold uppercase tracking-[0.1em] text-muted">Office</span>
                 <span className="mt-1 block text-[15.5px] leading-relaxed text-ink">{company.address}</span>
               </span>
             </div>
-            <div className="flex gap-4 rounded-2xl border border-line bg-white p-6 shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)]" {...reveal("left")}>
+            <div className="card flex gap-4 p-6" {...reveal("left")}>
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy-50 text-navy"><Clock className="size-5" /></span>
               <span>
                 <span className="block text-[13px] font-semibold uppercase tracking-[0.1em] text-muted">Support</span>
@@ -74,8 +74,8 @@ export default async function ContactPage() {
 
       {/* Map */}
       <section className="pb-16 lg:pb-24">
-        <div className="container-x">
-          <div className="overflow-hidden rounded-2xl border border-line shadow-[0_12px_32px_-14px_rgba(11,21,51,.18)]" {...reveal("mask-up")}>
+        <div className="container-x" data-rail="Visit us">
+          <div className="card overflow-hidden" {...reveal("mask-up")}>
             <iframe
               title="SuperLink IT Services office on Google Maps"
               src={`https://www.google.com/maps?q=${encodeURIComponent(company.mapQuery)}&output=embed`}
@@ -93,7 +93,7 @@ export default async function ContactPage() {
           <SectionHeading label="FAQ" title="Questions we often hear" text="Can't find your answer? Call or WhatsApp us, we are happy to help." />
           <div className="space-y-3">
             {faqs.map((f) => (
-              <details key={f.q} className="group rounded-xl border border-line bg-white shadow-[0_10px_26px_-14px_rgba(11,21,51,.18)] open:shadow-[0_18px_40px_-20px_rgba(11,21,51,.3)]" {...reveal("up")}>
+              <details key={f.q} className="card-sm group" {...reveal("up")}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 font-heading text-[17px] font-bold text-ink [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <Plus className="size-5 shrink-0 text-navy transition-transform duration-300 group-open:rotate-45" aria-hidden />
