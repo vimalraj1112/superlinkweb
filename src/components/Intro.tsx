@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { intro } from "@/content/site";
 import { markIntroComplete, markIntroPlaying } from "@/lib/intro-state";
@@ -31,9 +32,12 @@ function lockScroll(lock: boolean) {
  *   Step 3: the tagline. Then the whole field fades and lifts away.
  * - Skips on click, Escape, Enter or Space. Always exits on its own.
  * - `?intro=0` skips it (for testing). The footer can replay it.
+ * - A browser refresh always starts over on the home page, at the top
+ *   (like the Sosial site). Opening a shared link still shows that page.
  */
 export default function Intro() {
   const reduced = useReducedMotion();
+  const router = useRouter();
   const [phase, setPhase] = useState<Phase>("done");
   const [step, setStep] = useState(0);
   const skipRef = useRef<HTMLButtonElement | null>(null);
@@ -85,6 +89,19 @@ export default function Intro() {
     if (startedRef.current) return;
     startedRef.current = true;
 
+    // A refresh starts over: back to the home page, at the top, instead of the
+    // browser restoring the page and scroll position the visitor was on.
+    try {
+      const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+      if (nav?.type === "reload") {
+        window.history.scrollRestoration = "manual";
+        if (window.location.pathname !== "/") router.replace("/", { scroll: false });
+        window.scrollTo(0, 0);
+      }
+    } catch {
+      // Older browsers: the page simply stays where it was.
+    }
+
     if (!intro.enabled || hasStartedThisDocument) {
       markIntroComplete();
       return;
@@ -106,7 +123,7 @@ export default function Intro() {
     // SSR markup empty and lets Strict Mode re-run safely.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     start();
-  }, [start]);
+  }, [start, router]);
 
   useEffect(() => {
     if (phase !== "playing") return;
