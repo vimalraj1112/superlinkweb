@@ -11,7 +11,7 @@ import { getContent } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Book a free demo or consultation with SuperLink IT Services. Call or WhatsApp us, or visit our office in Whitefield, Bengaluru.",
+    "Book a free demo or consultation with SuperLink IT Services. Call, WhatsApp or email us, or visit our office in Whitefield, Bengaluru.",
 };
 
 export default async function ContactPage() {
@@ -28,7 +28,7 @@ export default async function ContactPage() {
         crumbs={[{ label: "Contact" }]}
         label="Contact us"
         title={<>Let&apos;s talk about <span className="text-navy">your business.</span></>}
-        text="Book a free demo or a 30-minute consultation. Tell us what you need and we will come back with a clear plan."
+        text="Book a free demo or a 30-minute consultation. Tell us what you need, and we will reply with a clear next step."
       />
 
       <section className="py-16 lg:py-24">
@@ -61,7 +61,7 @@ export default async function ContactPage() {
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-navy-50 text-navy"><Clock className="size-5" /></span>
               <span>
                 <span className="block text-[13px] font-semibold uppercase tracking-[0.1em] text-muted">Support</span>
-                <span className="mt-1 block text-[15.5px] leading-relaxed text-ink">24x7 support for clients. Sales enquiries answered on working days.</span>
+                <span className="mt-1 block text-[15.5px] leading-relaxed text-ink">24x7 support for existing clients. New enquiries are answered on working days.</span>
               </span>
             </div>
           </div>
@@ -90,7 +90,7 @@ export default async function ContactPage() {
       {/* FAQ */}
       <section className="bg-mist py-20 lg:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <SectionHeading label="FAQ" title="Questions we often hear" text="Can't find your answer? Call or WhatsApp us, we are happy to help." />
+          <SectionHeading label="FAQ" title="Frequently asked questions" text="Can't find your answer? Call or WhatsApp us. We are happy to help." />
           <div className="space-y-3">
             {faqs.map((f) => (
               <details key={f.q} className="card-sm group" {...reveal("up")}>

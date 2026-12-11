@@ -14,7 +14,7 @@ import { getContent } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Connectivity",
   description:
-    "Lease line (ILL), broadband & fiber, SD-WAN and multi-site connectivity across India, installed and supported by SuperLink's own field engineers.",
+    "Internet leased lines (ILL), broadband and fiber, SD-WAN, multi-site connectivity and office networks across India, installed and supported by SuperLink's own field engineers.",
 };
 
 export default async function ConnectivityPage() {
@@ -24,8 +24,8 @@ export default async function ConnectivityPage() {
       <PageHero
         crumbs={[{ label: "Connectivity" }]}
         label="Enterprise connectivity"
-        title={<>Networks your business <span className="text-navy">can rely on.</span></>}
-        text="Lease line, fiber and SD-WAN across all your branches, installed and maintained by our own PAN-India field team, with 24x7 monitoring."
+        title={<>Business internet and networks <span className="text-navy">you can rely on.</span></>}
+        text="Leased lines, fiber and SD-WAN for every branch. Installed and maintained by our own field engineers across India, and monitored 24x7."
         image={photos.fiber}
         imageAlt="Fiber optic network cables"
       >
@@ -52,7 +52,7 @@ export default async function ConnectivityPage() {
       {/* Solutions */}
       <section id="solutions" className="scroll-mt-28 py-20 lg:py-28">
         <div className="container-x">
-          <SectionHeading center label="Solutions" title="Every link your business needs" text="From a single office to hundreds of sites, we plan, install and support it all." />
+          <SectionHeading center label="Solutions" title="Connectivity for every location" text="From one office to hundreds of sites, we plan, install and support every connection." />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {connectivity.map((c) => (
               <div key={c.name} className="card card-lift group flex flex-col overflow-hidden" {...reveal("scale")}>
@@ -80,7 +80,7 @@ export default async function ConnectivityPage() {
             </div>
           </div>
           <div>
-            <SectionHeading label="Our field team" title="Installed and supported by our own engineers" text="No hand-offs between vendors. The same team that installs your links watches over them and fixes them fast." />
+            <SectionHeading label="Our field team" title="Installed and supported by our own engineers" text="No passing you between vendors. The team that installs your links also monitors them and fixes problems quickly." />
             <ul className="mt-9 space-y-4">
               {connectivityPoints.map((pt) => (
                 <li key={pt} className="card-sm flex gap-3 p-5 text-[15.5px] font-medium text-ink" {...reveal("right")}>
@@ -95,7 +95,7 @@ export default async function ConnectivityPage() {
       {/* Steps */}
       <section className="py-20 lg:py-28">
         <div className="container-x">
-          <SectionHeading center label="How it works" title="From survey to a live, monitored link" />
+          <SectionHeading center label="How it works" title="From site survey to a live, monitored link" />
           <ol className="relative mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
             <span className="absolute left-[12%] right-[12%] top-6 hidden h-px origin-left bg-linear-to-r from-navy/40 via-green/50 to-navy/40 md:block" {...reveal("draw")} aria-hidden />
             {connectivitySteps.map((step, i) => (
@@ -109,7 +109,7 @@ export default async function ConnectivityPage() {
         </div>
       </section>
 
-      <CtaBand kicker="Free feasibility check" title="Connecting a new branch or many sites?" text="Share your locations and bandwidth needs. We will check feasibility and come back with a clear plan." />
+      <CtaBand kicker="Free feasibility check" title="Connecting a new branch, or many sites?" text="Share your locations and bandwidth needs. We will check feasibility and send you a clear plan." cta="Check feasibility" />
       <RevealController />
     </>
   );

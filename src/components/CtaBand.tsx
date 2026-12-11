@@ -16,7 +16,7 @@ export default async function CtaBand({
       Let&rsquo;s Build <span className="text-navy">Together.</span>
     </>
   ),
-  text = "Tell us where you are today. We will show you what to automate, connect or secure first. Free, no obligation.",
+  text = "Tell us where your business is today. We will show you what to automate, connect or secure first. Free, with no obligation.",
   cta = "Book a free demo",
 }: {
   kicker?: string;

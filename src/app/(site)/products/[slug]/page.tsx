@@ -90,7 +90,7 @@ async function ProductContent({ params }: { params: PageProps<"/products/[slug]"
       {detail && (
         <section className="border-b border-line bg-white py-10">
           <div className="container-x flex flex-col gap-5 md:flex-row md:items-center">
-            <p className="label shrink-0" {...reveal("fade")}>Made for</p>
+            <p className="label shrink-0" {...reveal("fade")}>Who it is for</p>
             <ul className="flex flex-wrap gap-3">
               {detail.audience.map((a) => (
                 <li key={a} className="rounded-full border border-line bg-mist px-4 py-2 text-[14.5px] font-medium text-ink shadow-sm" {...reveal("up")}>{a}</li>
@@ -100,11 +100,21 @@ async function ProductContent({ params }: { params: PageProps<"/products/[slug]"
         </section>
       )}
 
+      {/* The problem it solves */}
+      {detail?.problem && (
+        <section className="pt-20 lg:pt-28">
+          <div className="container-x grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+            <SectionHeading label="The problem it solves" title={`Why businesses need ${product.name}`} rail="The problem" />
+            <p className="self-end text-[18px] leading-relaxed text-ink sm:text-[19px]" {...reveal("up")}>{detail.problem}</p>
+          </div>
+        </section>
+      )}
+
       {/* Features */}
       {detail && (
         <section className="py-20 lg:py-28">
           <div className="container-x">
-            <SectionHeading label="Features" title={`Everything ${product.name} does for you`} text="Every module works together, so your team enters information once and sees it everywhere." />
+            <SectionHeading label="Main features" title={`What ${product.name} does`} text="All the parts work together, so your team enters information once and sees it everywhere." rail="Features" />
             <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {detail.features.map((f, i) => (
                 <div key={f.title} className="card card-lift group p-8" {...reveal("scale")}>
@@ -130,15 +140,15 @@ async function ProductContent({ params }: { params: PageProps<"/products/[slug]"
             </div>
           )}
           <div>
-            <SectionHeading label="At a glance" title="Why teams choose it" />
+            <SectionHeading label="Benefits" title="What your business gains" />
             <ul className="mt-9 space-y-4">
-              {product.highlights.map((h) => (
+              {(detail?.benefits.length ? detail.benefits : product.highlights).map((h) => (
                 <li key={h} className="card-sm flex gap-3 p-5 text-[15.5px] font-medium text-ink" {...reveal("right")}>
                   <CircleCheck className="mt-0.5 size-5 shrink-0 text-green" aria-hidden />{h}
                 </li>
               ))}
             </ul>
-            <div className="mt-10" {...reveal("up")}><Button href="/contact">See it with your data</Button></div>
+            <div className="mt-10" {...reveal("up")}><Button href="/contact">Book a free demo</Button></div>
           </div>
         </div>
       </section>
@@ -168,7 +178,7 @@ async function ProductContent({ params }: { params: PageProps<"/products/[slug]"
         </div>
       </section>
 
-      <CtaBand title={`See ${product.name} in action.`} text="Book a free demo and we will walk you through it with your own workflow in mind." />
+      <CtaBand kicker="Free product demo" title={`See ${product.name} in action.`} text="Book a free demo. We will show you how it works, using examples from your own business." />
       <RevealController />
     </>
   );

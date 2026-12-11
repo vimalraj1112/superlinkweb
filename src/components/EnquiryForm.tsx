@@ -57,7 +57,7 @@ export default function EnquiryForm({ whatsappNumber, enquiryTopics }: { whatsap
         <span className="grid size-16 place-items-center rounded-full bg-green-50 text-green"><CircleCheck className="size-8" /></span>
         <h3 className="mt-6 text-[24px] font-bold">Thank you, we have your enquiry</h3>
         <p className="mt-3 max-w-sm text-[15.5px] leading-relaxed">
-          Our team will call you back shortly. Want a faster reply? Send the same details on WhatsApp.
+          Our team will call you back soon. For a faster reply, send the same details on WhatsApp.
         </p>
         <a href={state.wa} target="_blank" rel="noopener" className={`mt-7 ${waButton}`}>
           <WhatsAppIcon className="size-5" /> Continue on WhatsApp
@@ -72,7 +72,7 @@ export default function EnquiryForm({ whatsappNumber, enquiryTopics }: { whatsap
   return (
     <form onSubmit={onSubmit} className="card relative p-7 sm:p-10">
       <h2 className="text-[26px] font-bold">Send us an enquiry</h2>
-      <p className="mt-2 text-[15px]">We usually reply within a few hours on working days.</p>
+      <p className="mt-2 text-[15px]">Fill in your details and we will get back to you, usually within a few hours on working days.</p>
 
       {state.status === "failed" && (
         <div role="alert" className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-[14.5px] text-amber-900">
@@ -115,14 +115,14 @@ export default function EnquiryForm({ whatsappNumber, enquiryTopics }: { whatsap
         </label>
         <label className="block text-[14px] font-semibold text-ink sm:col-span-2">
           Message
-          <textarea name="message" rows={4} className={field} placeholder="Tell us a little about your business and what you need" />
+          <textarea name="message" rows={4} className={field} placeholder="Tell us about your business and what you need help with" />
         </label>
       </div>
 
       <button type="submit" disabled={pending} className={`mt-8 w-full sm:w-auto ${buttonBase} ${buttonStyles.primary}`}>
         {pending ? "Sending…" : "Send enquiry"} <Send className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />
       </button>
-      <p className="mt-4 text-[13px] text-muted">We only use your details to reply to your enquiry. We never share them.</p>
+      <p className="mt-4 text-[13px] text-muted">We use your details only to reply to your enquiry, and never share them.</p>
     </form>
   );
 }

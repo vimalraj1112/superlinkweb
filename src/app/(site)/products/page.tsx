@@ -13,13 +13,13 @@ import { getContent } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Ready-to-use software built by SuperLink: MediSync AI for hospitals, EduSync AI for schools, ISP Flow CRM, MIRAI CRM, Project Management System, AssetFlow and Smart POS.",
+    "Ready-to-use software built by SuperLink: MediSync AI for hospitals, EduSync AI for schools, ISP Flow CRM, MIRAI CRM, Project Management System, AssetFlow, Smart POS and HRMS.",
 };
 
 const promises = [
-  { title: "Built in-house", text: "Designed and engineered by our own team in Bengaluru." },
-  { title: "Shaped to you", text: "Fields, roles, reports and workflows adapted to how you work." },
-  { title: "Web & mobile", text: "Use it on the web, and on Android and iOS where it matters." },
+  { title: "Built by our team", text: "Designed and developed by our own team in Bengaluru." },
+  { title: "Adapted to you", text: "Fields, roles, reports and workflows set up the way you work." },
+  { title: "Web and mobile", text: "Use it in the browser, and on Android and iOS where it helps." },
   { title: "Supported 24x7", text: "Setup, training and support from the people who built it." },
 ];
 
@@ -33,8 +33,8 @@ export default async function ProductsPage() {
       <PageHero
         crumbs={[{ label: "Products" }]}
         label="Our products"
-        title={<>Ready-to-use software, <span className="text-navy">built for your industry.</span></>}
-        text="Seven platforms we designed and engineered ourselves. Set up quickly, shaped to your workflow and supported by the team that built them."
+        title={<>Ready-to-use software <span className="text-navy">for your industry.</span></>}
+        text="Eight products we designed and built ourselves, from hospital management to HR and payroll. Quick to set up, adapted to your workflow and supported by the team that built them."
       >
         <div className="flex flex-wrap gap-3">
           <Button href="/contact">Book a free demo</Button>
@@ -111,7 +111,7 @@ export default async function ProductsPage() {
       {/* Why our products */}
       <section className="bg-mist py-20 lg:py-28">
         <div className="container-x">
-          <SectionHeading center label="Why our products" title="Software that fits, from people who stay" />
+          <SectionHeading center label="Why our products" title="Software that fits your business, with support that stays" />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map((p, i) => (
               <div key={p.title} className="card p-7" {...reveal("scale")}>
@@ -124,7 +124,7 @@ export default async function ProductsPage() {
         </div>
       </section>
 
-      <CtaBand title="Not sure which product fits?" text="Tell us how your business runs today and we will recommend the right platform, or build exactly what you need." />
+      <CtaBand kicker="Free product demo" title="Not sure which product fits?" text="Tell us how your business works and we will recommend the right product, or build exactly what you need." />
       <RevealController />
     </>
   );

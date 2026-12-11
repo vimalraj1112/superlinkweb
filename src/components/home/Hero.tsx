@@ -51,8 +51,8 @@ export default function Hero() {
           </h1>
 
           <p className="hero-in mt-6 max-w-[540px] text-lg leading-relaxed" style={d(0.4)}>
-            We build AI-powered platforms, custom applications and secure IT infrastructure for hospitals, schools, ISPs
-            and enterprises, and support them 24x7.
+            SuperLink builds ready-to-use business software, custom apps and secure IT and network infrastructure, and
+            supports it 24x7. One team for your software, IT and connectivity.
           </p>
 
           <div className="hero-in mt-9 flex flex-wrap gap-3" style={d(0.55)}>
@@ -61,7 +61,7 @@ export default function Hero() {
           </div>
 
           <ul className="hero-in mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[14.5px] text-ink" style={d(0.7)}>
-            {["7 ready-to-use platforms", "PAN-India field team", "24x7 support"].map((t) => (
+            {["8 ready-to-use products", "PAN-India field team", "24x7 support"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <CircleCheck className="size-[18px] text-green" aria-hidden />
                 {t}

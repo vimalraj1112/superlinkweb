@@ -14,7 +14,7 @@ export default async function Footer() {
         <div>
           <Logo />
           <p className="mt-5 max-w-[300px] text-[15px] leading-relaxed">
-            {company.tagline}. AI-powered software, custom apps, cloud, cybersecurity and enterprise connectivity for growing businesses across India.
+            {company.tagline}. Business software, custom apps, IT services and connectivity for growing businesses across India. Based in Whitefield, Bengaluru.
           </p>
           <div className="mt-6 flex gap-2.5">
             <a href={company.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" className="grid size-10 place-items-center rounded-lg border border-line bg-white text-ink transition-colors hover:border-navy hover:text-navy"><LinkedInIcon className="size-4" /></a>
@@ -24,7 +24,7 @@ export default async function Footer() {
         </div>
 
         <FooterCol title="Products" links={products.map((p) => ({ label: p.name, href: `/products/${p.slug}` }))} />
-        <FooterCol title="Services" links={[...services.map((s) => ({ label: s.short, href: `/services#${s.id}` })), { label: "Connectivity", href: "/connectivity" }]} />
+        <FooterCol title="Services" links={[...services.map((s) => ({ label: s.short, href: `/services#${s.id}` })), { label: "WhatsApp Integration", href: "/services#whatsapp" }, { label: "Connectivity", href: "/connectivity" }]} />
         <FooterCol title="Company" links={[{ label: "About Us", href: "/about" }, { label: "Industries", href: "/industries" }, { label: "Careers", href: "/about#careers" }, { label: "Contact", href: "/contact" }]} />
 
         <div>

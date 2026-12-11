@@ -12,7 +12,7 @@ import { industries, industryDetails } from "@/content/site";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "Software and IT for healthcare, education, retail & hospitality, ISPs & telecom, multi-branch enterprises and IT operations, from SuperLink IT Services.",
+    "Software and IT services for healthcare, education, retail and hospitality, ISPs and telecom, multi-branch enterprises and IT operations, from SuperLink IT Services.",
 };
 
 export default function IndustriesPage() {
@@ -21,8 +21,8 @@ export default function IndustriesPage() {
       <PageHero
         crumbs={[{ label: "Industries" }]}
         label="Industries"
-        title={<>Built for the way <span className="text-navy">your sector works.</span></>}
-        text="Every industry runs differently. Our products and services are shaped around the daily work of each one, so your team gets tools that fit from day one."
+        title={<>Solutions built <span className="text-navy">for your industry.</span></>}
+        text="Every industry works differently. Our products and services are built around the daily work of each one, so your team gets tools that fit from day one."
       />
 
       <section className="py-20 lg:py-28">
@@ -64,7 +64,7 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <CtaBand title="Don't see your industry?" text="We build custom software for any business. Tell us how you work and we will show you what is possible." />
+      <CtaBand title="Don't see your industry?" text="We build custom software for any business. Tell us how you work and we will show you what is possible." cta="Talk to us" />
       <RevealController />
     </>
   );

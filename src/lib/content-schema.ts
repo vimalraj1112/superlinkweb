@@ -183,7 +183,16 @@ export function buildContent(saved: Record<string, unknown>) {
 
   const products: Product[] = baseProducts.map((bp) => ({ ...bp, summary: p[bp.slug].summary, description: p[bp.slug].description, highlights: p[bp.slug].highlights }));
   const productDetails = Object.fromEntries(
-    baseProducts.map((bp) => [bp.slug, { platforms: baseDetails[bp.slug]?.platforms ?? "", audience: p[bp.slug].audience, features: p[bp.slug].features }]),
+    baseProducts.map((bp) => [
+      bp.slug,
+      {
+        platforms: baseDetails[bp.slug]?.platforms ?? "",
+        problem: baseDetails[bp.slug]?.problem ?? "",
+        benefits: baseDetails[bp.slug]?.benefits ?? [],
+        audience: p[bp.slug].audience,
+        features: p[bp.slug].features,
+      },
+    ]),
   ) as typeof baseDetails;
   const services: Service[] = baseServices.map((bs) => ({ ...bs, summary: s[bs.id].summary, points: s[bs.id].points }));
 
@@ -195,7 +204,7 @@ export function buildContent(saved: Record<string, unknown>) {
     services,
     testimonials: cleanTestimonials(saved.testimonials),
     faqs: cleanFaqs(saved.faqs),
-    enquiryTopics: [...products.map((x) => x.name), ...services.map((x) => x.short), "Connectivity", "Something else"],
+    enquiryTopics: [...products.map((x) => x.name), ...services.map((x) => x.short), "WhatsApp Business Integration", "Connectivity", "Something else"],
   };
 }
 

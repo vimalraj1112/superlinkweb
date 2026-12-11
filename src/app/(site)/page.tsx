@@ -15,9 +15,9 @@ import { getContent } from "@/lib/content";
 
 /** The first three steps after someone says hello. */
 const firstSteps = [
-  { number: "01", title: "Say hello", body: "Tell us about your business and what slows your team down today." },
-  { number: "02", title: "Free 30-minute audit", body: "We map your current workflow and show you what to automate first." },
-  { number: "03", title: "Live demo and plan", body: "See the software working on your own data, with a clear quote and timeline." },
+  { number: "01", title: "Tell us what you need", body: "Share a little about your business and what is slowing your team down." },
+  { number: "02", title: "Free 30-minute consultation", body: "We look at how you work today and suggest what to improve or automate first." },
+  { number: "03", title: "Demo and proposal", body: "See the software in action, then get a clear quote and timeline." },
 ] as const;
 
 export default async function Home() {
@@ -49,7 +49,7 @@ export default async function Home() {
         <div className="marquee-track flex w-max">
           {[0, 1].map((copy) => (
             <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
-              {[...products.map((p) => p.name), ...services.map((sv) => sv.short), ...connectivity.slice(0, 3).map((c) => c.name)].map((item) => (
+              {[...products.map((p) => p.name), ...services.map((sv) => sv.short), "WhatsApp Integration", ...connectivity.slice(0, 3).map((c) => c.name)].map((item) => (
                 <li key={item} className="flex items-center whitespace-nowrap font-heading text-[22px] font-bold tracking-[-0.01em] text-ink/80 sm:text-[26px]">
                   <span className="px-7">{item}</span>
                   <span className="text-[14px] text-green" aria-hidden>✦</span>
@@ -64,7 +64,7 @@ export default async function Home() {
       <section className="py-24 lg:py-32">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading label="Our products" title="Ready-to-use platforms, built for your industry" text="Software we designed and engineered ourselves. Set up quickly and shaped to the way your team works." />
+            <SectionHeading label="Our products" title="Ready-to-use software for your industry" text="Eight products designed and built by our own team. Quick to set up, and adapted to the way your business works." />
             <div {...reveal("fade")}><TextLink href="/products">View all products</TextLink></div>
           </div>
 
@@ -112,7 +112,7 @@ export default async function Home() {
       {/* SERVICES */}
       <section className="bg-mist py-24 lg:py-32">
         <div className="container-x">
-          <SectionHeading center label="Our services" title="End-to-end technology from one trusted partner" text="We design, build, secure and support the technology your business runs on." />
+          <SectionHeading center label="Our services" title="All your technology needs, from one team" text="We build, run, secure and market the technology your business depends on, from custom software and WhatsApp integration to cloud and cybersecurity." />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => (
               <Link key={s.id} href={`/services#${s.id}`} className="card card-lift group flex flex-col overflow-hidden" {...reveal("scale")}>
@@ -144,7 +144,7 @@ export default async function Home() {
             </div>
           </div>
           <div>
-            <SectionHeading label="Connectivity" title="Enterprise networks your business can rely on" text="Lease line, fiber and SD-WAN across all your branches, installed and maintained by our own PAN-India field team with 24x7 monitoring." />
+            <SectionHeading label="Connectivity" title="Business internet and networks you can rely on" text="Leased lines, fiber and SD-WAN for all your branches. Installed and maintained by our own field engineers across India, and monitored 24x7." />
             <ul className="mt-9 grid gap-x-6 gap-y-5 sm:grid-cols-2">
               {connectivity.map((c) => (
                 <li key={c.name} className="flex gap-3" {...reveal("right")}>
@@ -165,7 +165,7 @@ export default async function Home() {
       <section className="bg-mist py-24 lg:py-32">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading label="Industries" title="Built for the way your sector works" />
+            <SectionHeading label="Industries" title="Solutions for your industry" text="Each industry works differently. Our products are built around the daily work of each one." />
             <div {...reveal("fade")}><TextLink href="/industries">All industries</TextLink></div>
           </div>
           <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -188,7 +188,7 @@ export default async function Home() {
       {/* PROCESS */}
       <section className="py-24 lg:py-32">
         <div className="container-x">
-          <SectionHeading center label="How we work" title="A clear path from first call to launch" />
+          <SectionHeading center label="How we work" title="From first call to go-live, step by step" />
           <ol className="relative mt-16 grid gap-10 md:grid-cols-5 md:gap-6">
             <span className="absolute left-[10%] right-[10%] top-6 hidden h-px origin-left bg-linear-to-r from-navy/40 via-green/50 to-navy/40 md:block" {...reveal("draw")} aria-hidden />
             {process.map((step, i) => (
@@ -207,7 +207,7 @@ export default async function Home() {
       {/* HOW IT STARTS: a sample first chat on WhatsApp */}
       <section className="bg-mist py-24 lg:py-32">
         <div className="container-x">
-          <SectionHeading label="How it starts" title="It all starts with a simple hello" text="You don't need a detailed brief. Message us on WhatsApp, tell us where you are today, and we will take it from there." />
+          <SectionHeading label="How it starts" title="It starts with a simple message" text="You don't need a detailed brief. Message us on WhatsApp, tell us what you need, and we will guide you from there." />
 
           <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="card min-w-0 overflow-hidden lg:col-span-7" {...reveal("left")}>
@@ -244,7 +244,7 @@ export default async function Home() {
       {/* TESTIMONIALS */}
       <section className="border-t border-line py-24 lg:py-32">
         <div className="container-x">
-          <SectionHeading label="Client voices" title="Trusted by growing businesses" />
+          <SectionHeading label="Client voices" title="What our clients say" />
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {testimonials.map((t) => (
               <figure key={t.name} className="card flex flex-col p-8" {...reveal("up")}>
@@ -279,7 +279,7 @@ export default async function Home() {
               Find a time to <span className="text-navy">talk.</span>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-[16.5px] leading-relaxed text-body sm:text-[17.5px]" {...reveal("up")}>
-              Book a free 30 min demo call. No pitch, no pressure. Just an honest look at how your business runs today and what to automate first.
+              Book a free 30-minute demo call. No pressure, just an honest conversation about how your business works today and how we can help.
             </p>
           </div>
           <div className="mt-12" {...reveal("scale")}>
@@ -290,9 +290,9 @@ export default async function Home() {
 
       {/* CLOSING CTA: "Let's Build Together" (Sosial style) */}
       <CtaBand
-        kicker="Free 30-minute business automation audit"
-        text="Still running your business on Excel, paper & WhatsApp? We'll map your workflow and show you exactly what to automate first. Free, no obligation."
-        cta="Book my free audit"
+        kicker="Free 30-minute consultation"
+        text="Still running your business on Excel, paper and WhatsApp groups? We will look at how you work and show you what to automate first. Free, with no obligation."
+        cta="Book a free consultation"
       />
       {/* Arms the scroll reveals once this page is hydrated */}
       <RevealController />

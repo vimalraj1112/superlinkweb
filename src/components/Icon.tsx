@@ -1,14 +1,14 @@
 import {
   Activity, BrainCircuit, Building2, Cable, Cloud, Code2, Globe, GraduationCap, Headset,
   HeartPulse, KanbanSquare, Laptop, ListChecks, Megaphone, MonitorCog, Network, Search,
-  ShieldCheck, ShoppingCart, Store, Wifi, Wrench, type LucideProps,
+  ShieldCheck, ShoppingCart, Store, Users, Wifi, Wrench, type LucideProps,
 } from "lucide-react";
 import type { IconName } from "@/content/site";
 
 const map = {
   Activity, BrainCircuit, Building2, Cable, Cloud, Code2, Globe, GraduationCap, Headset,
   HeartPulse, KanbanSquare, Laptop, ListChecks, Megaphone, MonitorCog, Network, Search,
-  ShieldCheck, ShoppingCart, Store, Wifi, Wrench,
+  ShieldCheck, ShoppingCart, Store, Users, Wifi, Wrench,
 } satisfies Record<IconName, React.ComponentType<LucideProps>>;
 
 export function Icon({ name, ...props }: { name: IconName } & LucideProps) {

@@ -8,13 +8,13 @@ import { CountUp } from "@/components/motion/CountUp";
 import { RevealController } from "@/components/motion/RevealController";
 import { reveal } from "@/components/motion/reveal";
 import { Button, SectionHeading } from "@/components/ui";
-import { photos, values, whyUs } from "@/content/site";
+import { mission, photos, values, whyUs } from "@/content/site";
 import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "SuperLink IT Services Pvt. Ltd. is a Bengaluru technology company building AI-powered software, IT infrastructure and enterprise connectivity for growing businesses across India.",
+    "SuperLink IT Services Pvt. Ltd. is a Bengaluru technology company that builds business software and provides IT services and connectivity for growing businesses across India.",
 };
 
 const roles = ["Software developers", "Network & field engineers", "Cloud & security engineers", "Digital marketing specialists"];
@@ -26,8 +26,8 @@ export default async function AboutPage() {
       <PageHero
         crumbs={[{ label: "About" }]}
         label="About SuperLink"
-        title={<>We build the technology <span className="text-navy">growing businesses run on.</span></>}
-        text="SuperLink IT Services is a Bengaluru technology company. We build AI-powered software, run secure IT infrastructure and connect businesses across India."
+        title={<>Technology that helps <span className="text-navy">growing businesses work better.</span></>}
+        text="SuperLink IT Services is a technology company based in Whitefield, Bengaluru. We build business software, manage IT and security, and connect offices across India."
         image={photos.officeTeam}
         imageAlt="The SuperLink team at work"
       />
@@ -39,17 +39,18 @@ export default async function AboutPage() {
           <div className="space-y-5 text-[17px] leading-relaxed">
             <p {...reveal("up")}>
               SuperLink started in {company.founded} in Whitefield, Bengaluru, with a simple goal: give growing businesses the
-              same reliable technology that large companies enjoy, without the complexity.
+              same reliable technology that large companies use, without the complexity.
             </p>
             <p {...reveal("up")}>
-              We began by connecting offices and branches across India with lease lines, fiber and SD-WAN, backed by our own
-              field engineers. Working closely with hospitals, schools, ISPs and retailers, we saw how much time they lost to
-              paper, spreadsheets and disconnected tools.
+              We began by connecting offices and branches across India with leased lines, fiber and SD-WAN, supported by our own
+              field engineers. Working with hospitals, schools, ISPs and retailers, we saw how much time they lost to paper,
+              spreadsheets and tools that did not talk to each other.
             </p>
             <p {...reveal("up")}>
-              So we started building software. Today we offer seven ready-to-use platforms, including MediSync AI for
-              healthcare and EduSync AI for education, alongside custom software, AI, cloud, cybersecurity and digital
-              marketing. All from one team that stays with you long after launch.
+              So we started building software. Today we offer eight ready-to-use products, including MediSync AI for
+              healthcare, EduSync AI for education and HRMS for HR and payroll. We also provide custom software, AI and
+              WhatsApp integration, cloud, cybersecurity and digital marketing, all from one team that stays with you after
+              launch.
             </p>
           </div>
         </div>
@@ -69,11 +70,22 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      {/* Values */}
+      {/* Mission, vision and values */}
       <section className="py-20 lg:py-28">
         <div className="container-x">
-          <SectionHeading center label="What we believe" title="The way we work" />
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHeading center label="What we believe" title="Our mission, vision and values" />
+          <div className="mt-14 grid gap-6 md:grid-cols-2">
+            <div className="card p-8" {...reveal("left")}>
+              <p className="label">Our mission</p>
+              <p className="mt-4 font-heading text-[21px] font-bold leading-snug text-ink sm:text-[23px]">{mission.mission}</p>
+            </div>
+            <div className="card p-8" {...reveal("right")}>
+              <p className="label">Our vision</p>
+              <p className="mt-4 font-heading text-[21px] font-bold leading-snug text-ink sm:text-[23px]">{mission.vision}</p>
+            </div>
+          </div>
+          <h3 className="mt-16 text-center text-[22px] font-bold" {...reveal("fade")}>Our values</h3>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <div key={v.title} className="card p-7" {...reveal("scale")}>
                 <span className="font-heading text-[15px] font-bold text-green">{String(i + 1).padStart(2, "0")}</span>
@@ -92,7 +104,7 @@ export default async function AboutPage() {
             <Image src={photos.meeting} alt="SuperLink team planning a client project" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
           </div>
           <div>
-            <SectionHeading label="Why SuperLink" title="One partner, end to end" />
+            <SectionHeading label="Why SuperLink" title="Why businesses choose us" />
             <div className="mt-9 grid gap-4 sm:grid-cols-2">
               {whyUs.map((w) => (
                 <div key={w.title} className="card-sm p-5" {...reveal("right")}>
@@ -111,10 +123,10 @@ export default async function AboutPage() {
           <div className="card grid gap-12 p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center" {...reveal("up")}>
             <div>
               <p className="label flex items-center gap-3"><span className="h-px w-8 bg-green" aria-hidden />Careers</p>
-              <h2 className="mt-4 text-[32px] font-bold leading-[1.15] sm:text-[40px]">Grow with SuperLink</h2>
+              <h2 className="mt-4 text-[32px] font-bold leading-[1.15] sm:text-[40px]">Grow your career with SuperLink</h2>
               <p className="mt-5 text-[17px] leading-relaxed">
-                We are a growing team in Bengaluru and always happy to meet people who love building, fixing and improving
-                technology. Send us your CV and tell us what you would like to work on.
+                We are a growing team in Bengaluru, and we are always glad to meet people who enjoy building, fixing and
+                improving technology. Email us your CV and tell us what kind of work interests you.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href={`mailto:${company.email}?subject=Career%20enquiry`} external>
@@ -129,7 +141,7 @@ export default async function AboutPage() {
               {roles.map((r) => (
                 <li key={r} className="flex items-center justify-between rounded-xl border border-line bg-mist px-5 py-4 font-medium text-ink" {...reveal("right")}>
                   {r}
-                  <span className="text-[13px] font-semibold text-green">We&apos;re interested</span>
+                  <span className="text-[13px] font-semibold text-green">Open to applications</span>
                 </li>
               ))}
             </ul>
