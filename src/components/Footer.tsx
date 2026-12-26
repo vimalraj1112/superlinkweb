@@ -43,10 +43,6 @@ export default async function Footer() {
             © 2026 {company.name} All rights reserved. <span aria-hidden className="mx-1.5">·</span>
             <ReplayIntroButton />
           </p>
-          <p>
-            Designed &amp; Developed by{" "}
-            <a href={company.developer.url} target="_blank" rel="noopener" className="font-semibold text-navy hover:underline">{company.developer.name}</a>
-          </p>
         </div>
       </div>
     </footer>

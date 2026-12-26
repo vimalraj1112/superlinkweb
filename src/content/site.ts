@@ -18,7 +18,6 @@ export const company = {
   linkedin: "https://www.linkedin.com/company/143783060",
   instagram: "https://www.instagram.com/superlinkitservices",
   facebook: "https://www.facebook.com/profile.php?id=61596458823641",
-  developer: { name: "Vimal Raj", url: "https://vjtech.netlify.app/" },
 };
 
 /** Real photos (Unsplash, free licence). */
